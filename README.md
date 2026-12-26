@@ -217,7 +217,6 @@ Listed for users with a QuickBooks Desktop company, next to the tools of any oth
 
 | Tool | Capability |
 |------|------------|
-| `xeroOrganisation` | The active Xero organisation's details |
 | `xeroMasterData` | Look up accounts, contacts, items, tax rates, tracking categories and currencies; create or update accounts, contacts and items |
 | `xeroFetchTransactions` | Search transactions for duplicate checks, history and outstanding documents |
 | `xeroInvoice` | Sales invoices |
