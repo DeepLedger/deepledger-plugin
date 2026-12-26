@@ -2,27 +2,27 @@
 
 **The accounting harness for AI**
 
-DeepLedger connects QuickBooks Online, QuickBooks Desktop (beta), Xero, Bill.com and Stripe (for reporting) to Claude, ChatGPT, Cursor, Grok and other AI agents through one MCP address. Record bills, invoices, payments, journal entries and other transactions, run reports, reconcile and close the month across every company you manage, with your firm's rules, review tasks and audit history built in.
+DeepLedger connects QuickBooks Online, QuickBooks Desktop, Xero, BILL and Stripe (for reporting) to Claude, ChatGPT, Cursor, Grok and other AI agents through one MCP address. Record bills, invoices, payments, journal entries and other transactions, run reports, reconcile and close the month across every company you manage, with your firm's rules, review tasks and activity history built in.
 
 This repository packages DeepLedger as a plugin for Claude Code, Cursor and Grok Build. Install it, sign in with your DeepLedger account, and ask for bookkeeping in plain language. The AI agent works the active company the way a staff accountant would: it looks up the payee, checks for duplicates, picks the right transaction type, records it, and hands anything it is not sure about to a human reviewer instead of guessing.
 
-The ledger stays the record. DeepLedger holds the connections your company authorized (QuickBooks through Intuit's own OAuth flow, Xero through Xero's own sign-in, QuickBooks Desktop through the QuickBooks Web Connector on your own machine, Bill.com with your own BILL credentials, Stripe through Stripe's official MCP), so the plugin never sees those credentials. One sign-in reaches every company you can open in the DeepLedger portal.
+The ledger stays the record. DeepLedger holds the connections your company authorized (QuickBooks through Intuit's own OAuth flow, Xero through Xero's own sign-in, QuickBooks Desktop through the DeepLedger Windows Installer or QuickBooks Web Connector on your own Windows machine, BILL with your own BILL credentials, Stripe through Stripe's official MCP), so the plugin never sees those credentials. One sign-in reaches every company you can open in the DeepLedger portal.
 
 ## What it connects
 
 | App | What the AI agent can do |
 |-----|--------------------------|
-| QuickBooks Online | Read and write: transactions, master data, reports, projects, custom fields, recurring templates, bank feed, attachments |
-| QuickBooks Desktop (beta) | QuickBooks Desktop Enterprise (US edition) company files, through the QuickBooks Web Connector on the client's Windows machine. Read and write: lists, transactions and reports; create or update list records (not employees), bills, vendor credits, purchase orders, item receipts, checks, card charges and credits, invoices, sales receipts, credit memos, estimates, sales orders, statement charges, received payments, bill payments, deposits, journal entries, inventory adjustments, builds and stock transfers, time and mileage, and custom fields; void or delete a transaction; delete, merge or inactivate a list record. The AI agent is instructed to run each write as a dry run and ask you to confirm before it is sent. Transactions, reports and every write need that machine on and connected |
+| QuickBooks Online | Read and write: transactions, master data, reports, budgets, projects, custom fields, recurring templates, bank feed, attachments |
+| QuickBooks Desktop | QuickBooks Desktop for Windows, US editions (Pro, Premier, Accountant and Enterprise), through the DeepLedger Windows Installer or QuickBooks Web Connector on the Windows machine where the company file lives. Read and write: lists, transactions and reports; create or update list records (not employees), bills, vendor credits, purchase orders, item receipts, checks, card charges and credits, invoices, sales receipts, credit memos, estimates, sales orders, statement charges, received payments, bill payments, deposits, card refunds, transfers, journal entries, inventory adjustments, builds and stock transfers, time and mileage, and custom fields; void or delete a transaction; delete, merge or inactivate a list record. The AI agent is instructed to run each write as a dry run and ask you to confirm before it is sent. Transactions, reports and every write need that machine on and connected |
 | Xero | Read and write: invoices, bills, credit notes, payments, spend and receive money, transfers, manual journals, quotes, repeating invoices, tracking categories, reports. New invoices, bills, credit notes and journals are saved as drafts by default |
-| Bill.com | Read bills, invoices, vendor credits, credit memos, payments, aging, vendors, customers and accounts; save drafts and edit vendors, customers, bills and open invoices. It never pays, approves or sends anything in BILL |
+| BILL | Read bills, invoices, vendor credits, credit memos, payments, aging, vendors, customers and accounts; save drafts and edit vendors, customers, bills and open invoices. It never pays, approves or sends anything in BILL |
 | Stripe (for reporting) | Read only: balance, payouts, charges, refunds, disputes, invoices, customers and subscriptions. It never refunds, pays or changes anything in Stripe |
 
-A company's books are on QuickBooks Online, QuickBooks Desktop or Xero. Bill.com and Stripe connect next to the ledger, on the company's Connections tab in the DeepLedger portal.
+A company's books are on QuickBooks Online, QuickBooks Desktop or Xero. BILL and Stripe connect next to the ledger, on the company's Connections tab in the DeepLedger portal.
 
 ## Who it is for
 
-- **Accounting firms and bookkeepers** managing many client companies. One connection switches between companies on any ledger, every write follows the same checks, and uncertain items land in Tasks with the agent's reasoning attached (on QuickBooks Desktop companies the agent asks you instead, for now).
+- **Accounting firms and bookkeepers** managing many client companies. One connection switches between companies on any ledger, every write follows the same checks, and uncertain items land in Tasks with the agent's reasoning attached.
 - **In-house finance teams** running several companies or entities, who want the month-end close, reconciliation prep and management reports drafted for review.
 - **Small business owners** who keep their own books in QuickBooks Online, QuickBooks Desktop or Xero and want the routine entries, categorization and reports done for them.
 
@@ -30,19 +30,20 @@ A company's books are on QuickBooks Online, QuickBooks Desktop or Xero. Bill.com
 
 | Area | What the AI agent does |
 |------|------------------------|
-| Bank feed | Pulls unrecorded bank and card transactions, categorizes them from the company's rules and history, records the clear ones and creates review tasks for the rest |
+| Bank feed | On QuickBooks Online, pulls unrecorded bank and card transactions, categorizes them from the company's rules and history, records the clear ones and creates review tasks for the rest |
 | Recording | Records expenses, bills, invoices, payments, deposits, transfers, refunds, credits and journal entries with an ID lookup and a duplicate check before every write |
 | Payables and receivables | Enters bills and pays them against outstanding balances in the ledger, invoices customers and applies their payments, applies credits, reports aging |
 | Reconciliation | Matches a bank or card statement to the ledger and prepares the reconciliation for your review |
 | Month-end close | Works the close checklist, proposes adjusting entries, and hands the close to a reviewer for sign-off |
 | Reports and analysis | Runs P&L, balance sheet, aging and saved reports, compares periods and explains what moved; builds dashboards across companies |
-| Audit preparation | Builds supporting schedules, an evidence index and a missing-document list |
+| Books health | Health-checks a period's books for miscoding, missed accruals and depreciation, duplicates, stale balances and missing support, with ranked fixes |
+| Accounting schedules | Builds and rolls forward the schedules behind balance-sheet accounts (prepaids, accruals, custom); they never post to the ledger |
 | AI Brain | Reads and maintains your firm's and each client's rules and policies; where they differ, the client's rule wins |
 | Human review | Anything uncertain becomes a task with the agent's reasoning; a reviewer signs off |
 
 ## How to use it
 
-1. **Connect your companies** at [deepledger.ai](https://deepledger.ai): each company's QuickBooks Online, QuickBooks Desktop or Xero books, then Bill.com or Stripe on its Connections tab if you use them.
+1. **Connect your companies** at [deepledger.ai](https://deepledger.ai): each company's QuickBooks Online, QuickBooks Desktop or Xero books, then BILL or Stripe on its Connections tab if you use them.
 2. **Install the plugin** in your host (below) and sign in when the browser opens.
 3. **Ask in plain language.** The `bookkeeping` skill activates on any accounting request:
 
@@ -64,6 +65,7 @@ The plugin itself is thin: a connector to DeepLedger's hosted MCP server and one
 ## Prerequisites
 
 - A DeepLedger account with at least one company connected at [deepledger.ai](https://deepledger.ai), on QuickBooks Online, QuickBooks Desktop or Xero
+- For QuickBooks Desktop: the DeepLedger Windows Installer or QuickBooks Web Connector on the Windows machine with the company file. QuickBooks Desktop costs $39 per company per month, or $429 per company per year
 - One of the hosts below
 
 ## Install
@@ -123,7 +125,7 @@ The plugin ships no scripts, binaries, hooks or shell commands. Everything it do
 | `https://mcp.deepledger.ai/mcp` | MCP server (Streamable HTTP). All ledger and connected-app reads and writes, skills, tasks, AI Brain, documents and reports. |
 | `https://mcp.deepledger.ai/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource`, `/oauth/register`, `/oauth/authorize`, `/oauth/token`, `/oauth/revoke` | OAuth 2.1 discovery, dynamic client registration, authorization code with PKCE, token refresh and revocation. |
 | `https://deepledger.ai` | Browser sign-in page opened by the host during authorization. |
-| `https://mcp.deepledger.ai/upload-to-qb` | QuickBooks file attachment. `documents` (operation `upload`) returns a `curl` command the agent runs to send one user-chosen local file (10 MB limit) to this path with a one-time token; the server forwards it to QuickBooks. It downloads and executes nothing. |
+| `https://mcp.deepledger.ai/upload-to-qb` | QuickBooks Online file attachment. `documents` (operation `upload`) returns a `curl` command the agent runs to send one user-chosen local file (10 MB limit) to this path with a one-time token; the server forwards it to QuickBooks. It downloads and executes nothing. |
 | `https://xero.deepledger.ai/upload-to-xero` | The same attachment upload for a Xero company (10 MB limit). |
 
 Credentials: a DeepLedger account (OAuth sign-in in the browser; the host asks for the scopes the server advertises). The host stores the resulting token; the plugin never sees, stores or transmits QuickBooks, Xero, BILL or Stripe credentials, and it reads no local files, environment variables or secrets. Access is scoped to the companies the signed-in user can already open in the DeepLedger portal, at that user's access level (read only, or read and write).
@@ -136,8 +138,9 @@ The `bookkeeping` skill activates on any accounting request. It confirms the act
 |---------|----------------------|
 | Record a payment, bill, invoice, refund, credit, deposit, transfer or journal entry; categorize bank feed items; payables and receivables writes | `record-transactions` |
 | Close a month, adjusting entries | `month-end-close` |
-| Reconcile a statement, explain a reconciliation difference | `reconcile-bank` |
-| Audit or review support, evidence index, missing documents | `audit-preparation` |
+| Reconcile a statement, explain a reconciliation difference | `reconciliation` |
+| Health-check a period's books: miscoding, missed accruals, duplicates, stale balances, missing support | `books-health` |
+| Build a dashboard or report, save a repeated job as a template | `dashboards-and-templates` |
 | First-time setup of a company | `get-started` |
 | A tool failure the agent cannot resolve from the response | `skills` operation `errors` (per tool and error code) |
 
@@ -145,33 +148,30 @@ Each company starts from DeepLedger's default skills and can keep its own prefer
 
 ## What the connector provides
 
-The `.mcp.json` connector points at DeepLedger's official hosted MCP server. It installs no local binary. Signed-in users get the DeepLedger tools (a user whose companies are all on QuickBooks Desktop gets a shorter set: `companies`, `connections`, `describeTool`, `callReadTool`, `callWriteTool` and `tasks`); each app's own tools are listed for users whose companies have that app connected. Every tool that touches the books operates on the active company and names it in its result.
+The `.mcp.json` connector points at DeepLedger's official hosted MCP server. It installs no local binary. Signed-in users get the DeepLedger tools; each app's own tools are listed for users whose companies have that app connected. Every tool that touches the books operates on the active company and names it in its result.
 
 **DeepLedger (every user)**
 
 | Tool | Capability |
 |------|------------|
-| `companies` | Show, list or switch the active company on any ledger; send feedback to DeepLedger |
-| `connections` | Which apps each company has connected, which need a reconnect, and each app's tools |
+| `companies` | Your companies, read only: the active company, every company with its ledger, the settings a write depends on, and each company's connected apps and which need a reconnect |
+| `switchCompany` | Make a company active in every chat and AI app you use, until the next switch |
 | `dashboard` | Read-only dashboard numbers across companies: firm summary, company overview, close board |
-| `describeTool` | Full description and input schema of any connected app's tool |
-| `callReadTool` | Run a read with any connected app's tool, including tools not in your list yet |
-| `callWriteTool` | Run a write with any connected app's tool, with the same checks as calling it directly |
+| `workStatus` | Read-only status of tasks, the close and accounting schedules, for live views and dashboards |
 | `tasks` | Review tasks shared between the agent and the human reviewer |
 | `agentMemory` | Read and maintain the company's AI Brain: procedures, policies and vendor and customer rules |
-| `documents` | Read documents from DeepLedger storage or ledger attachments, and upload a file to a ledger record |
+| `documents` | Read documents from DeepLedger storage or ledger attachments, and upload a file to a QuickBooks Online or Xero record (on QuickBooks Desktop, the DeepLedger library only) |
 | `closeRun` | Track the month-end close |
 | `closeTemplate` | Propose the company's close checklist, approved in the portal |
 | `reconciliation` | Prepare a bank or card reconciliation, finished in the ledger |
+| `schedules` | Accounting schedules behind balance-sheet accounts (prepaids, accruals, custom); never posts to the ledger. Listed once a company has a ledger connected |
 | `customReports` | Run saved report definitions by name |
 | `skills` | The company's own playbook for each job, and error recovery per tool |
-| `getGuide` | Earlier name for skill reads, kept for compatibility |
 
 **QuickBooks Online**
 
 | Tool | Capability |
 |------|------------|
-| `qbCompanyProfile` | Show, list or switch the active QuickBooks company |
 | `qbMasterData` | Look up, create or update accounts, vendors, customers, items, classes and tax codes |
 | `qbFetchTransactions` | Fetch transactions for duplicate checks, payee history and outstanding bills or invoices |
 | `qbExpense` | Record or update a purchase paid now (card, ACH, check, cash) |
@@ -185,6 +185,7 @@ The `.mcp.json` connector points at DeepLedger's official hosted MCP server. It 
 | `qbJournalEntry` | Record a balanced journal entry |
 | `qbEstimate` | Create, update or convert an estimate |
 | `qbRecurringTransaction` | Manage recurring transaction templates |
+| `qbBudget` | List, read, create, update or delete budgets |
 | `qbProject` | List, create, update and close QuickBooks projects |
 | `qbCustomization` | Manage custom field definitions and transaction dimensions |
 | `qbVoidTransaction` | Void or delete a transaction, after confirmation |
@@ -192,20 +193,20 @@ The `.mcp.json` connector points at DeepLedger's official hosted MCP server. It 
 | `qbReports` | Run profit and loss, balance sheet, aging and other QuickBooks reports |
 | `bankFeed` | Fetch unrecorded bank transactions and mark them once recorded |
 
-**QuickBooks Desktop (beta)**
+**QuickBooks Desktop**
 
-Listed for users whose companies are all on QuickBooks Desktop; next to QuickBooks Online or Xero companies, reach them through `describeTool` and `callReadTool` / `callWriteTool`. The AI agent is instructed to run each write as a dry run (`dryRun`) and ask you to confirm before it is sent.
+Listed for users with a QuickBooks Desktop company, next to the tools of any other ledger they use. The AI agent is instructed to run each write as a dry run (`dryRun`) and ask you to confirm before it is sent.
 
 | Tool | Capability |
 |------|------------|
-| `qbdesktopCompany` | The connected company file: name, fiscal year, features switched on |
 | `qbdesktopMasterData` | Look up every list (accounts, customers and jobs, vendors, items, classes and the reference lists); create or update list records (not employees) |
 | `qbdesktopFetchTransactions` | Read every kind of transaction live from QuickBooks |
 | `qbdesktopReports` | Profit and loss, balance sheet, trial balance, general ledger, aging and other QuickBooks Desktop reports |
+| `qbdesktopBudget` | Prepare a profit and loss budget as an IIF file for a person to import, and check it after import; writes nothing to QuickBooks |
 | `qbdesktopSync` | How current the copy of the lists is; refresh it |
 | `qbdesktopPurchases` | Bills, vendor credits, purchase orders, item receipts, checks and card charges |
 | `qbdesktopSales` | Invoices, sales receipts, credit memos, estimates, sales orders and statement charges |
-| `qbdesktopPayments` | Received payments, bill payments and deposits (records that money moved; moves none) |
+| `qbdesktopPayments` | Received payments, bill payments, deposits, card refunds and transfers between accounts; unapply a received payment (records that money moved; moves none) |
 | `qbdesktopJournalEntry` | General journal entries; debits must equal credits |
 | `qbdesktopInventory` | Adjust stock, build assemblies, transfer stock between sites |
 | `qbdesktopTime` | Time entries and mileage |
@@ -232,7 +233,7 @@ Listed for users whose companies are all on QuickBooks Desktop; next to QuickBoo
 | `xeroReports` | Profit and loss, balance sheet, aging and other Xero reports |
 | `xeroBanking` | Read-only bank view: bank accounts, balances and unreconciled ledger items |
 
-**Bill.com** (your own BILL credentials; never pays, approves or sends)
+**BILL** (your own BILL credentials; never pays, approves or sends)
 
 | Tool | Capability |
 |------|------------|
@@ -255,9 +256,9 @@ Every write to the books follows the server's checks, carried by the recording s
 2. **Duplicate check**: the ledger's fetch tool verifies no duplicate exists.
 3. **Decide**: the agent records when the payee, category, tool and amount are clear from the evidence and it is confident; it creates a review task with specific reasoning when something is uncertain. Reviewer decisions on tasks are applied as decided.
 
-Correctness guards do not yield to confidence: an outstanding bill or invoice dictates the tool, journal entries must balance, and voids and deletes need a fetch, a check and the user's confirmation first. Each write must name the company it is meant for, so a company switch in another chat cannot send a write to the wrong books. Every tool call is recorded in the company's Audit history. Read-only users cannot change the books.
+Correctness guards do not yield to confidence: an outstanding bill or invoice dictates the tool, journal entries must balance, and voids and deletes need a fetch, a check and the user's confirmation first. Each write must name the company it is meant for, so a company switch in another chat cannot send a write to the wrong books. Every tool call is recorded in the Activity history. Read-only users cannot change the books.
 
-DeepLedger has no tool that sends a payment or moves money from a bank account: in Bill.com it reads, drafts and edits, and never pays, approves or sends; Stripe is read only.
+DeepLedger has no tool that sends a payment or moves money from a bank account: in BILL it reads, drafts and edits, and never pays, approves or sends; Stripe is read only.
 
 ## Architecture
 
@@ -273,7 +274,7 @@ Plugin (this repo)
     | Streamable HTTP + OAuth 2.1
 MCP server (hosted at https://mcp.deepledger.ai/mcp)
   DeepLedger tools for every user, plus the tools of each connected app:
-  QuickBooks Online, QuickBooks Desktop (beta), Xero, Bill.com, Stripe (for reporting)
+  QuickBooks Online, QuickBooks Desktop, Xero, BILL, Stripe (for reporting)
 ```
 
 ## Data handling and support
